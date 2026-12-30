@@ -124,19 +124,25 @@ def cutout_avillia_adat(src_path: Path, out_path: Path, target_h: int = 3600) ->
     w, h = im.size
     px = im.load()
 
-    # Tight interior core strictly inside face, neck/chest, and black skirt (zero overhang on right shadow wall!)
+    # Tight interior core strictly inside face, neck/chest, bodice, right earring, and black skirt
+    # (zero overhang into right hair-shoulder wall, left neck gap, or underarm triangles)
     core = Image.new("L", (w, h), 0)
     cd = ImageDraw.Draw(core)
-    cd.ellipse([int(w * 0.42), int(h * 0.28), int(w * 0.58), int(h * 0.38)], fill=255)
+    cd.ellipse([int(w * 0.40), int(h * 0.27), int(w * 0.60), int(h * 0.39)], fill=255)
+    # Protect right pearl/diamond drop earring hanging over jet-black hair
+    cd.rectangle([int(w * 0.585), int(h * 0.335), int(w * 0.618), int(h * 0.395)], fill=255)
     cd.polygon([
+        (int(w * 0.44), int(h * 0.38)),
+        (int(w * 0.58), int(h * 0.38)),
+        (int(w * 0.61), int(h * 0.45)),
+        (int(w * 0.62), int(h * 0.54)),
+        (int(w * 0.61), int(h * 0.72)),
+        (int(w * 0.65), h),
+        (int(w * 0.31), h),
+        (int(w * 0.30), int(h * 0.70)),
+        (int(w * 0.30), int(h * 0.50)),
+        (int(w * 0.34), int(h * 0.45)),
         (int(w * 0.42), int(h * 0.42)),
-        (int(w * 0.56), int(h * 0.42)),
-        (int(w * 0.62), int(h * 0.52)),
-        (int(w * 0.60), int(h * 0.74)),
-        (int(w * 0.62), h),
-        (int(w * 0.32), h),
-        (int(w * 0.34), int(h * 0.72)),
-        (int(w * 0.34), int(h * 0.52)),
     ], fill=255)
     cpx = core.load()
 
@@ -146,22 +152,30 @@ def cutout_avillia_adat(src_path: Path, out_path: Path, target_h: int = 3600) ->
         r, g, b = px[x, y]
         lum = (r + g + b) / 3.0
         sat = max(r, g, b) - min(r, g, b)
+        gb = g - b
+        rg = r - g
         xf, yf = x / w, y / h
-        # Cleanly remove warm-shadowed studio wall behind her lower-right side beside jet-black satin skirt
-        if xf > 0.64 and yf > 0.44:
-            if lum >= 165 and sat <= 30 and (g - b) < 30 and (r - g) <= 10:
+        # Never eat into warm peach skin / sheer mesh (r - g >= 16)
+        if rg >= 16:
+            return False
+        # Protect cool-white pearls / rhinestones / diamond earrings (g - b < 4)
+        if gb < 4 and yf > 0.30 and yf < 0.70:
+            return False
+        # Warm-shadowed studio wall in right underarm triangle & beside lower-right skirt
+        if xf > 0.62 and yf > 0.50:
+            if lum >= 158 and sat <= 42 and gb <= 32 and rg <= 14:
                 return True
         if xf > 0.62 and yf > 0.68:
-            if lum >= 130 and sat <= 36:
+            if lum >= 128 and sat <= 40 and gb <= 32 and rg <= 14:
                 return True
         # Keep dark hair, black lace/gown, dark gold embroidery
         if lum < 175:
             return False
-        # Keep vivid lime-yellow janur crown & hanging tassels (g - b >= 24 or r - b >= 24) and warm skin
-        if (g - b) >= 24 or (r - b) >= 24:
+        # Keep vivid lime-yellow janur crown & hanging tassels (even pale highlights have gb >= 30, sat >= 38)
+        if gb >= 27 or (r - b) >= 34:
             return False
-        # Pale warm-neutral studio wall: RGB ~(225..238, 223..236, 210..226), sat <= 21, lum >= 190
-        if lum >= 190 and sat <= 22:
+        # Pale & softly-shadowed warm-cream studio wall (behind hair, crown lattice, neck gap, left underarm)
+        if lum >= 186 and sat <= 32 and rg <= 14:
             return True
         return False
 
@@ -187,15 +201,29 @@ def cutout_avillia_adat(src_path: Path, out_path: Path, target_h: int = 3600) ->
     for x in range(int(w * 0.76), w):
         seed(x, h - 1)
 
-    # Seed ALL enclosed studio wall triangles inside the woven janur crown & between hanging tassels & arms!
-    for y in range(0, int(h * 0.72), 4):
-        for x in range(int(w * 0.14), int(w * 0.86), 4):
-            if cpx[x, y] == 0:
-                r, g, b = px[x, y]
-                lum = (r + g + b) / 3.0
-                sat = max(r, g, b) - min(r, g, b)
-                if lum >= 205 and sat <= 18 and (g - b) < 20 and (r - b) < 20:
-                    seed(x, y)
+    # Seed ALL enclosed studio wall pockets:
+    # 1) Inside woven janur crown lattice, left neck-ribbon gap, right hair-shoulder wedge, left/right lace holes
+    for y in range(0, int(h * 0.74), 2):
+        yf = y / h
+        for x in range(int(w * 0.10), int(w * 0.90), 2):
+            if cpx[x, y] != 0:
+                continue
+            r, g, b = px[x, y]
+            lum = (r + g + b) / 3.0
+            sat = max(r, g, b) - min(r, g, b)
+            gb = g - b
+            rg = r - g
+            xf = x / w
+            if rg >= 15:
+                continue
+            if yf > 0.30 and gb < 4:
+                continue
+            # Bright/soft cream studio wall anywhere outside core
+            if lum >= 194 and sat <= 29 and gb <= 23 and rg <= 12:
+                seed(x, y)
+            # Shadowed cream studio wall inside right underarm triangle & behind right hair/shoulder
+            elif xf > 0.62 and yf > 0.50 and lum >= 162 and sat <= 39 and gb <= 30 and rg <= 13:
+                seed(x, y)
 
     while q:
         x, y = q.popleft()
