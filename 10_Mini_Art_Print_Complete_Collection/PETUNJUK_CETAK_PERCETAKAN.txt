@@ -1,0 +1,33 @@
+====================================================================
+PETUNJUK CETAK PERCETAKAN — GARUDA 50 MINI ART PRINT COLLECTION
+50th SSEAYP 2027 · Indonesia Contingent
+====================================================================
+
+FOLDER FILE CETAK:
+  03_Print_Ready_JPG_Ordered\  (isi: 62 file JPG murni, terurut 01–62)
+
+1. SPESIFIKASI UKURAN & BLEED (PENTING!)
+   - Ukuran jadi (hasil potong): A6 Landscape = 148 x 105 mm
+   - Ukuran file JPG (termasuk bleed): 154 x 111 mm (bleed 3 mm keliling)
+   - Resolusi: 600 DPI (3638 x 2622 px), JPEG Quality 98, Chroma 4:4:4
+   - JANGAN di-stretch / di-fit to margin; cetak skala 100% lalu potong
+     tepat 3 mm di setiap sisi hingga menjadi 148 x 105 mm (A6).
+
+2. URUTAN HALAMAN BOLAK-BALIK (DUPLEX — 31 KARTU / 62 HALAMAN)
+   - Halaman GANJIL (01, 03, 05, ..., 61) = SISI DEPAN  (A_FRONT)
+   - Halaman GENAP  (02, 04, 06, ..., 62) = SISI BELAKANG (B_BACK)
+   - Urutan seri sudah tersusun otomatis:
+     * Card 01–10 (Hal. 01–20): Top 10 Destinations of Indonesia
+     * Card 11–21 (Hal. 21–42): Indonesian Fauna — 11 Guardians
+     * Card 22–31 (Hal. 43–62): Indonesian Flora — 10 Botanical Guardians
+   - Orientasi balik: Flip on Long Edge (landscape bolak-balik tegak lurus).
+
+3. REKOMENDASI KERTAS & FINISHING
+   - Kertas: Ivory 300–350 gsm atau Art Carton 310 gsm
+     (Hindari kertas bertekstur kasar seperti Concorde/Linen pada mesin laser
+      agar area foto gelap tidak berbintik & garis bingkai emas tetap tajam.)
+   - Laminasi: Doff / Soft-Touch (Velvet) 1 sisi (sisi depan saja) atau
+     2 sisi jika tidak perlu tanda tangan pulpen biasa di belakang.
+     (Jika sisi belakang akan ditulis tangan dengan pulpen biasa, sebaiknya
+      laminasi doff SISI DEPAN SAJA atau pakai spidol fine permanen.)
+====================================================================

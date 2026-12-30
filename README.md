@@ -7,7 +7,7 @@ Repositori aset produksi **SSEAYP 2027 (Garuda 50 CIPY)**, mencakup **2× Ultra-
 ## Struktur Proyek
 
 ```text
-AI-Agents-Pressmed/
+sseayp-pressmed/
 ├── 01_Brand_Assets/                      # Brand guideline, logo resmi HD, template referensi & arsip sumber
 │   ├── README.md                         # Indeks aset brand
 │   ├── Brand Guideline Garuda 50 CIPY SSEAYP 2027.pdf
@@ -30,10 +30,18 @@ AI-Agents-Pressmed/
 │   │   └── 01_Delegates/<slug>/          # 01_Grid_3x1_Tiles · 02_Single_Feed · 03_Previews · 04_Templates_No_Photo · 05_Reels_Cover_9x16
 │   └── _archive/                         # Arsip layer prototipe lama & referensi cadangan
 │
-└── 03_Video_Audio_Profile/               # Proyek video & audio profil budaya Polewali Mandar
-    ├── Footage/                          # Video proyek utama (lokal, gitignored)
-    ├── Reference_Videos/                 # 11 video referensi & B-roll Polman (lokal / GitHub Releases)
-    └── SSEAYP_2027_Audio_Assets/         # Paket audio scoring, stem WAV Mandar & dokumentasi
+├── 03_Video_Audio_Profile/               # Proyek video & audio profil budaya Polewali Mandar
+│   ├── Footage/                          # Video proyek utama (lokal, gitignored)
+│   ├── Reference_Videos/                 # 11 video referensi & B-roll Polman (lokal / GitHub Releases)
+│   └── SSEAYP_2027_Audio_Assets/         # Paket audio scoring, stem WAV Mandar & dokumentasi
+│
+├── 04_Postcard_Sulbar/                   # Koleksi postcard budaya Sulawesi Barat (cetak & preview)
+├── 05_Mini_Art_Print_Indonesia/          # Mini Art Print A6 — Top 10 Destinations of Indonesia
+├── 06_Mini_Art_Print_Fauna_Indonesia/    # Mini Art Print A6 — 11 Indonesian Fauna Guardians
+├── 07_Mini_Art_Print_Flora_Indonesia/    # Mini Art Print A6 — 10 Indonesian Flora Botanical Guardians
+├── 08_Bookmark_Batik_Nusantara/          # Koleksi pembatas buku Batik Nusantara (print-ready)
+├── 09_Sticker_Pixar_Garuda50/            # Karakter Pixar 3D delegasi Garuda 50 & lembar stiker die-cut A4
+└── 10_Mini_Art_Print_Complete_Collection/# Gabungan lengkap 31 kartu (62 halaman PDF 600 DPI & JPG terurut cetak)
 ```
 
 ---
